@@ -10,5 +10,8 @@ services:
     volumes:
       - navora_data:/var/lib/postgresql/data
       - ./database/001_core.sql:/docker-entrypoint-initdb.d/001_core.sql:ro
+      - ./database/002_booking_integrity.sql:/docker-entrypoint-initdb.d/002_booking_integrity.sql:ro
+      - ./database/003_commerce.sql:/docker-entrypoint-initdb.d/003_commerce.sql:ro
+      - ./database/004_operations.sql:/docker-entrypoint-initdb.d/004_operations.sql:ro
 volumes:
   navora_data:
