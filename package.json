@@ -1,0 +1,12 @@
+{
+  "name": "navora",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @navora/web",
+    "build": "npm run build -w @navora/web",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
