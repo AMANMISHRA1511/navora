@@ -11,6 +11,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install
+      - run: npm test
       - run: npm run build
       - run: node --check apps/api/server.mjs
   database:
@@ -28,5 +29,5 @@ jobs:
       PGPASSWORD: ci-only
     steps:
       - uses: actions/checkout@v4
-      - run: psql -h localhost -U postgres -d navora -v ON_ERROR_STOP=1 -f database/001_core.sql -f database/002_booking_integrity.sql
+      - run: psql -h localhost -U postgres -d navora -v ON_ERROR_STOP=1 -f database/001_core.sql -f database/002_booking_integrity.sql -f database/003_commerce.sql -f database/004_operations.sql
       - run: psql -h localhost -U postgres -d navora -v ON_ERROR_STOP=1 -f database/test_integrity.sql
