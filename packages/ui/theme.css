@@ -1,0 +1,2 @@
+:root{--bg:#faf8f2;--paper:#fffdf8;--ink:#252e26;--muted:#605e54;--green:#284438;--green-text:#284438;--copper:#a46845;--line:#e4ded2;--subtle:#f2eee4;--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;color-scheme:light}
+:root[data-theme=dark]{--bg:#171d19;--paper:#202923;--ink:#f8f2e7;--muted:#c1beb0;--green-text:#c1d7bd;--copper:#d2a68a;--line:#435047;--subtle:#29362d;color-scheme:dark}

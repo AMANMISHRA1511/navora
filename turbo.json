@@ -1,0 +1,9 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "globalDependencies": ["packages/**", "tsconfig.base.json"],
+  "globalEnv": ["API_INTERNAL_URL", "NEXT_TELEMETRY_DISABLED", "TURBO_TELEMETRY_DISABLED"],
+  "tasks": {
+    "build": { "dependsOn": ["^build"], "outputs": ["dist/**", ".next/**", "!.next/cache/**"] },
+    "dev": { "cache": false, "persistent": true }
+  }
+}

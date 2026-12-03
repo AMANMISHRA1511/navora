@@ -1,33 +1,34 @@
-name: Navora CI
-on:
-  push:
-  pull_request:
+name: Build and verify
+on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DATABASE_URL: postgresql://aurevia:aurevia_local_only@127.0.0.1:55432/aurevia
+      AUREVIA_TEST_DATABASE: 'true'
+      AUREVIA_DEMO_SIGN_IN: 'true'
+      RAZORPAY_KEY_ID: test_integration_key
+      RAZORPAY_KEY_SECRET: integration_key_for_local_tests
+      RAZORPAY_WEBHOOK_SECRET: aurevia-local-integration-secret
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - run: npm install
-      - run: npm test
-      - run: npm run build
-      - run: node --check apps/api/server.mjs
-  database:
-    runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: ci-only
-          POSTGRES_DB: navora
-        ports:
-          - 5432:5432
-        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      PGPASSWORD: ci-only
-    steps:
-      - uses: actions/checkout@v4
-      - run: psql -h localhost -U postgres -d navora -v ON_ERROR_STOP=1 -f database/001_core.sql -f database/002_booking_integrity.sql -f database/003_commerce.sql -f database/004_operations.sql
-      - run: psql -h localhost -U postgres -d navora -v ON_ERROR_STOP=1 -f database/test_integrity.sql
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm generate
+      - run: docker compose up --build --wait
+      - run: docker compose --profile dev run --rm seed
+      - run: pnpm test
+      - run: pnpm test:load
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:browser
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down -v

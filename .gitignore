@@ -1,7 +1,11 @@
 node_modules/
 .next/
+.turbo/
 dist/
 .env
-.env.*
-!.env.example
+.env.local
+*.log
 coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo

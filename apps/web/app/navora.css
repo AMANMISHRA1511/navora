@@ -1,0 +1,477 @@
+:root {
+  --navora-gold: #f8d47b;
+  --navora-gold-line: #dca84e;
+  --navora-gold-fill: linear-gradient(155deg, #fff0b7 1%, #f5c45e 49%, #e5a33b 100%);
+  --navora-plum: #2e0d30;
+  --navora-emerald: #062c28;
+  --navora-wine: #670f35;
+  --navora-cream: #fff7ec;
+  --navora-serif: Georgia, "Times New Roman", serif;
+  --navora-border: #d7ab70;
+  --navora-shadow: 0 12px 30px #33152c1a;
+}
+
+.shell { width: min(100% - 76px, 1480px); }
+:where(.navora-market, .navora-venue, .dine-entry-page, .experience-page) { min-height: 58vh; }
+:where(.navora-market, .navora-venue, .dine-entry-page, .experience-page) .button,
+.site-header .nav-sign {
+  background: var(--navora-gold-fill);
+  color: #241508;
+  border: 1px solid #f1ca7f;
+  box-shadow: inset 0 1px 0 #fff8d9ad, 0 4px 10px #25110428;
+  border-radius: 50px;
+}
+:where(.navora-market, .navora-venue) .button.outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: none;
+}
+:where(.navora-market, .navora-venue) .button.violet-button {
+  background: linear-gradient(125deg, #8c185f, #511175 72%);
+  color: #fff;
+  border-color: #d57da9;
+  box-shadow: inset 0 1px 0 #f6afd155, 0 4px 10px #540b522b;
+}
+
+.site-header {
+  height: 72px;
+  color: #fff9f0;
+  background: linear-gradient(105deg, #270923 2%, #172234 46%, #052c28 74%, #061b21 100%);
+  border-bottom: 1px solid #d7ab70;
+}
+body:has(.hotel-market, .stay-venue) .site-header {
+  background: linear-gradient(105deg, #260b3f 0%, #351450 48%, #1f102b 100%);
+}
+.nav-shell { grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(15px, 2.3vw, 34px); }
+.brand { align-items: center; gap: 12px; color: #fff5ea; }
+.brand-wordmark {
+  font-family: var(--navora-serif);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -.05em;
+}
+.brand small {
+  margin-top: 4px;
+  font: 650 10px/1.15 var(--sans);
+  letter-spacing: 0;
+}
+.lotus {
+  width: 45px;
+  height: 41px;
+  flex: 0 0 45px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px #bf6d272c);
+}
+.main-nav { justify-content: center; gap: clamp(2px, .65vw, 9px); }
+.main-nav a, .site-header .main-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  color: #fff8ed;
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.site-header .main-nav a:hover, .site-header .main-nav .selected {
+  background: linear-gradient(120deg, #99165b96, #6e267b70 70%);
+  border-color: #edbf72;
+  color: #ffedb6;
+}
+.site-header .main-nav .selected::after { content: none; }
+.nav-actions { gap: 13px; }
+.site-header .icon-button { color: #fff6e9; }
+.site-header .icon-button:hover { background: #ffffff17; }
+.nav-city { color: var(--navora-gold); border: 1px solid #e0c0848f; border-radius: 30px; padding: 0 11px; }
+.nav-city select { color: #fff8ed; max-width: 110px; padding: 7px 16px 7px 0; }
+.nav-city > svg:last-child { right: 7px; }
+.nav-city option { background: #18242b; color: #fff5e9; }
+.site-header .nav-sign { min-height: 38px; padding: 7px 16px; white-space: nowrap; }
+.mobile-dock { display: none; }
+
+.navora-market {
+  color: #211625;
+  background: linear-gradient(#fff8ef, #fff3e4 48%, #fff9f0 100%);
+}
+.navora-campaign {
+  position: relative;
+  isolation: isolate;
+  color: #fff8ef;
+  background-color: #291228;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.restaurant-campaign {
+  background-image: linear-gradient(90deg, #290d2bf5, #2c1028c9 29%, transparent 69%),
+    linear-gradient(0deg, #270d2c 0%, #2a0d2480 20%, transparent 60%), url('/images/navora-dining.webp'), url('/images/hero.jpg');
+  background-position: center, center, 54% 48%, center;
+}
+.stay-campaign {
+  background-image: linear-gradient(90deg, #241236ef, #34184e9e 40%, transparent 76%),
+    linear-gradient(0deg, #261236a9, transparent 55%), url('/images/navora-stays.webp'), url('/images/shore.jpg');
+  background-position: center, center, 58% 60%, center;
+}
+.campaign-inner { padding: 34px 0 21px; }
+.campaign-copy { position: relative; z-index: 1; max-width: 760px; }
+.campaign-copy .campaign-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navora-gold);
+  margin-bottom: 9px;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: .045em;
+}
+.campaign-copy h1 {
+  font: 700 clamp(45px, 5.15vw, 85px)/.99 var(--navora-serif);
+  letter-spacing: -.06em;
+  text-wrap: balance;
+  text-shadow: 0 5px 20px #14092075;
+}
+.campaign-copy h1 em { color: #ffcf6c; font-weight: 500; }
+.campaign-copy > p:not(.campaign-label) { margin-top: 14px; font-size: clamp(15px, 1.35vw, 19px); max-width: 490px; color: #fff9f3; }
+.campaign-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.campaign-actions .campaign-outline { background: #201122a6; color: #fff1d8; border-color: #f1d49b; box-shadow: none; }
+
+.market-search {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.1fr) auto;
+  width: min(100%, 800px);
+  padding: 6px;
+  margin-top: 26px;
+  gap: 0;
+  background: #fff9f4;
+  border: 1px solid #e8b97a;
+  border-radius: 28px;
+  box-shadow: 0 9px 27px #16061156;
+}
+.market-search .search-field { padding: 7px 15px; color: #76154e; }
+.market-search .search-field b { color: #2a1830; font-size: 12px; }
+.market-search .search-field input, .market-search .search-field select {
+  width: 100%;
+  color: #2f2035;
+  font-size: 14px;
+  padding: 4px 0 0;
+  background: transparent;
+  border: 0;
+}
+.market-search input::placeholder { color: #685b6b; }
+.market-search .search-field + .search-field { border-left: 1px solid #dfd3dc; }
+.market-search .market-search-button { min-height: 44px; padding-inline: 20px; }
+.market-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 800px; gap: 10px; margin-top: 16px; }
+.market-shortcut {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 9px;
+  background: linear-gradient(148deg, #761c38, #350c26);
+  border: 1px solid #a95e737f;
+  border-radius: 15px;
+  color: #fff5e7;
+  font-weight: 750;
+  white-space: nowrap;
+  text-align: center;
+  box-shadow: inset 0 1px 0 #fff1c021, 0 3px 12px #19070d56;
+}
+.market-shortcut svg { color: #ffd978; }
+.market-shortcut.plum { background: linear-gradient(142deg, #59307d, #261534); border-color: #9a75be88; }
+.market-shortcut.amber { background: linear-gradient(142deg, #8a5423, #4c210f); border-color: #d9a8339c; }
+.market-shortcut.teal { background: linear-gradient(142deg, #08766a, #063335); border-color: #64c5ad6e; }
+.market-shortcut:hover { filter: brightness(1.16); }
+
+.market-section { padding-block: 26px 31px; }
+.market-section-heading, .results-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px; }
+.market-section-heading h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #29172c;
+  font: 700 clamp(23px, 3.2vw, 38px)/1.08 var(--navora-serif);
+  letter-spacing: -.045em;
+}
+.market-section-heading h2 svg { color: #a96127; }
+.market-text-link { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: #6d1949; font-size: 14px; font-weight: 750; }
+.market-text-link:hover { text-decoration: underline; }
+.market-showcase-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(225px, .32fr); gap: 16px; align-items: stretch; }
+.market-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.market-dine-card {
+  padding: 22px 21px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+  border: 1px solid #dfb065;
+  border-radius: 19px;
+  background: radial-gradient(ellipse at 95% 0, #164e38, transparent 72%), linear-gradient(145deg, #09252b, #07342b 78%, #1f4e3b);
+  box-shadow: var(--navora-shadow), inset 0 0 20px #79c3a424;
+  color: #fff5e9;
+}
+.market-dine-card > svg { color: var(--navora-gold); }
+.market-dine-card h3 { font: 700 27px/1.08 var(--navora-serif); letter-spacing: -.04em; }
+.market-dine-card p { color: #e9eee2; font-size: 14px; }
+.market-dine-card .button { align-self: start; }
+.navora-market .listing-card {
+  color: #251724;
+  background: #fff8ef;
+  border: 1px solid #d7ae80;
+  border-radius: 16px;
+  box-shadow: var(--navora-shadow);
+}
+.navora-market .listing-image { aspect-ratio: 1.88; }
+.navora-market .listing-image img { object-position: center 55%; }
+.navora-market .listing-type {
+  background: #3e1428eb;
+  color: #ffead0;
+  border: 1px solid #eac282bd;
+  border-radius: 20px;
+  padding: 6px 10px;
+}
+.navora-market .favorite { background: #160d1b95; color: white; border: 1px solid #fff6d866; }
+.navora-market .favorite:hover { background: #651b4dbb; }
+.navora-market .favorite.is-saved svg { fill: #ed7b85; stroke: #ffd5da; }
+.navora-market .listing-content { padding: 14px; }
+.navora-market .listing-heading { justify-content: start; }
+.navora-market .listing-heading h3 { font: 700 clamp(19px, 1.75vw, 28px)/1.08 var(--navora-serif); letter-spacing: -.04em; }
+.navora-market .listing-content p { color: #61505e; font-size: 13px; }
+.navora-market .listing-content p svg { color: #7a2554; }
+.navora-market .listing-description { display: block; margin: 9px 0 3px; }
+.listing-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
+.listing-actions .listing-rate { margin: 0; font-size: 13px; }
+.listing-actions .listing-rate b { color: #431848; }
+.listing-cta { align-self: start; white-space: nowrap; }
+.market-stays { background: radial-gradient(ellipse at 85% 4%, #512047 0%, #262042 50%, #221329 88%); }
+.market-stays .market-section-heading h2, .market-stays .market-text-link { color: #fff2db; }
+.market-stays .market-section-heading h2 svg { color: var(--navora-gold); }
+.market-destinations .city-card { border: 1px solid #c18d55; border-radius: 16px; }
+.market-pagination { padding-bottom: 28px; }
+.search-matches { margin-bottom: 12px; }
+.hotel-market { background: #f6f0f8; }
+.stay-campaign .campaign-inner { padding-block: 34px 27px; }
+.stay-campaign .campaign-copy h1 { font-size: clamp(44px, 5vw, 76px); }
+.stay-search-wrap { margin-top: 24px; }
+.stay-search {
+  width: 100%;
+  margin-top: 0;
+  grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)) auto;
+  border-radius: 34px;
+}
+.stay-search .search-field { padding-block: 9px; }
+.stay-search .market-search-button { min-height: 51px; }
+.hotel-results-layout { display: grid; grid-template-columns: 238px minmax(0, 1fr); gap: 20px; align-items: start; }
+.hotel-filters {
+  padding: 17px;
+  display: grid;
+  gap: 14px;
+  background: #fff9ff;
+  border: 1px solid #e0cce5;
+  border-radius: 17px;
+  box-shadow: var(--navora-shadow);
+  color: #381643;
+}
+.hotel-filters h2 { display: flex; align-items: center; gap: 8px; font: 750 17px/1.2 var(--sans); }
+.hotel-filters .field { color: #3d2250; }
+.hotel-filters .field input, .hotel-filters .field select, .result-controls select {
+  background: #fffafd;
+  color: #381e4b;
+  border-color: #d7c4dd;
+  border-radius: 9px;
+}
+.filter-reset, .filter-reset:hover { color: #7a1c67; text-decoration: underline; font-size: 13px; }
+.results-toolbar h2 { font: 750 clamp(20px, 2.25vw, 32px)/1.14 var(--sans); letter-spacing: -.045em; color: #351649; }
+.result-controls { display: flex; align-items: center; gap: 7px; }
+.result-controls select { width: auto; min-width: 136px; padding: 4px 7px; min-height: 37px; font-size: 13px; }
+.result-controls .icon-button { background: #fff8fe; color: #681962; border: 1px solid #d8badb; border-radius: 9px; }
+.result-controls [aria-pressed="true"] { background: #5f145f; color: white; border-color: #681962; }
+.hotel-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hotel-results .listing-card { background: #fffaff; border-color: #ddc8e3; }
+.hotel-results .listing-content { padding: 14px; }
+.hotel-list { grid-template-columns: minmax(0, 1fr); }
+.hotel-list .listing-card { display: grid; grid-template-columns: minmax(140px, .65fr) minmax(0, 1fr); align-items: stretch; }
+.hotel-list .listing-image { aspect-ratio: auto; min-height: 155px; }
+.hotel-list .listing-content { padding: 16px 19px; align-self: center; }
+.hotel-list .listing-heading h3 { font-size: clamp(23px, 2.3vw, 31px); color: #351643; }
+.hotel-list .listing-actions { justify-content: space-between; }
+.hotel-list .listing-cta { background: linear-gradient(126deg, #9b0e70, #bd3e4d); color: white; border-color: #cf5f8b; }
+
+.site-footer {
+  background: linear-gradient(120deg, #260e2d, #0a2825);
+  color: #fbf1e8;
+  border-top-color: #b78e57;
+}
+.site-footer .footer-grid p, .site-footer .footer-grid > div:not(:first-child) > a, .site-footer .text-button, .site-footer .footer-bottom { color: #e5d7d2; }
+.site-footer .footer-bottom { border-color: #ffffff26; }
+
+@media (max-width: 1279px) {
+  .nav-city { display: none; }
+}
+@media (max-width: 1190px) {
+  .shell { width: calc(100% - 46px); }
+  .main-nav a, .site-header .main-nav a { padding-inline: 7px; }
+  .nav-shell { gap: 15px; }
+  .nav-actions { gap: 8px; }
+  .hotel-results-layout { grid-template-columns: 205px minmax(0, 1fr); gap: 14px; }
+}
+@media (max-width: 1080px) {
+  .main-nav svg { display: none; }
+}
+@media (max-width: 925px) {
+  .site-header .main-nav { gap: 3px; }
+  .site-header .main-nav a { padding-inline: 4px; }
+  .market-showcase-layout { grid-template-columns: minmax(0, 1fr); }
+  .market-dine-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; }
+  .market-dine-card > svg { grid-row: 1 / 3; }
+  .market-dine-card h3 { font-size: 25px; }
+  .market-dine-card p { grid-column: 2; }
+  .market-dine-card .button { grid-column: 3; grid-row: 1 / 3; align-self: center; }
+  .hotel-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hotel-list { grid-template-columns: minmax(0, 1fr); }
+  .stay-search .search-field { padding-inline: 9px; gap: 7px; }
+}
+@media (max-width: 850px) {
+  .site-header { height: 65px; background: linear-gradient(125deg, #062320, #0a392f); }
+  .site-header .mobile-menu { display: grid; }
+  .site-header .nav-fav { display: none; }
+  .nav-shell { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+  .nav-shell > a { justify-self: start; }
+  .brand { gap: 7px; }
+  .brand-wordmark { font-size: 25px; }
+  .brand small { font-size: 9px; }
+  .lotus { scale: .84; transform-origin: center; margin-inline: -3px; }
+  .site-header .nav-sign { padding-inline: 10px; min-height: 34px; font-size: 12px; }
+  .site-header .main-nav { display: none; position: absolute; inset: 64px 0 auto; background: #092d2a; border-bottom: 1px solid #af8858; padding: 10px 15px; gap: 6px; }
+  .main-nav.is-open { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .main-nav svg { display: block; }
+  .site-header .main-nav a { padding: 8px 4px; font-size: 12px; }
+}
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 30px); }
+  .mobile-dock {
+    position: fixed; z-index: 8; inset: auto 0 0;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: linear-gradient(120deg, #072721, #061d21);
+    color: #fff7e6; border-top: 1px solid #d7ab70;
+    padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 17px #10081045;
+  }
+  .mobile-dock a { display: grid; place-items: center; gap: 3px; font-size: 11px; line-height: 1.2; padding: 4px 2px; }
+  .mobile-dock a.active { color: #ffcf68; font-weight: 800; }
+  body:has(.mobile-dock) .site-footer { padding-bottom: 83px; }
+  .navora-market.home-market { background: radial-gradient(ellipse at 16% 48%, #15513c, transparent 57%), #072b27; color: #fff8ed; }
+  .home-market .market-section-heading h2, .home-market .market-text-link { color: #fff1d8; }
+  .home-market .market-section-heading h2 svg { color: var(--navora-gold); }
+  .campaign-inner { padding: 19px 0 15px; display: flex; flex-direction: column; }
+  .restaurant-campaign {
+    background-image: linear-gradient(90deg, #1e112bd9, #23102f50 70%, #24101e38),
+      linear-gradient(0deg, #062b29d6, transparent 42%), url('/images/navora-dining.webp'), url('/images/hero.jpg');
+    background-position: center, center, 60% 48%, center;
+  }
+  .campaign-copy h1 { font-size: clamp(37px, 9vw, 60px); letter-spacing: -.045em; }
+  .campaign-copy .campaign-label { font-size: 11px; margin-bottom: 8px; }
+  .campaign-copy > p:not(.campaign-label) { margin-top: 9px; font-size: 14px; max-width: 290px; }
+  .campaign-actions { margin-top: 13px; gap: 7px; }
+  .campaign-actions .button { padding: 8px 10px; min-height: 36px; font-size: 12px; }
+  .campaign-actions .button svg { width: 15px; height: 15px; }
+  .market-search { margin-top: 17px; border-radius: 17px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr); row-gap: 5px; }
+  .market-search .search-field { padding: 5px 7px; gap: 5px; }
+  .market-search .search-field input, .market-search .search-field select { font-size: 12px; }
+  .market-search .market-search-button { grid-column: 1 / -1; min-height: 35px; padding: 6px 13px; }
+  .market-shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; gap: 6px; margin-top: 12px; }
+  .market-shortcut { flex-direction: column; min-height: 59px; font-size: 11px; gap: 4px; white-space: normal; padding: 5px 2px; border-radius: 10px; }
+  .market-shortcut svg { width: 20px; height: 20px; }
+  .market-section { padding-block: 18px 21px; }
+  .market-section-heading { align-items: start; margin-bottom: 11px; gap: 8px; }
+  .market-section-heading h2 { font-size: clamp(20px, 5.5vw, 30px); gap: 6px; }
+  .market-section-heading h2 svg { width: 19px; }
+  .market-text-link { font-size: 12px; }
+  .market-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .home-market .market-cards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(155px, 48.5%);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 7px;
+  }
+  .home-market .listing-card { scroll-snap-align: start; }
+  .navora-market .listing-heading h3 { font-size: 19px; }
+  .navora-market .listing-content p { font-size: 11px; }
+  .navora-market .listing-description { display: none; }
+  .navora-market .listing-type { max-width: calc(100% - 48px); overflow: hidden; white-space: nowrap; font-size: 9px; left: 7px; top: 8px; padding: 5px 6px; }
+  .navora-market .listing-type svg { width: 12px; }
+  .navora-market .favorite { width: 29px; height: 29px; top: 6px; right: 6px; }
+  .navora-market .favorite svg { width: 17px; }
+  .navora-market .listing-content { padding: 10px; }
+  .listing-actions { margin-top: 8px; }
+  .listing-cta { min-height: 31px; padding: 6px 9px; font-size: 11px; }
+  .market-dine-card { padding: 14px 12px; grid-template-columns: auto minmax(0, 1fr); gap: 6px 9px; }
+  .market-dine-card > svg { grid-row: 1 / 3; width: 25px; }
+  .market-dine-card p { font-size: 13px; }
+  .market-dine-card .button { grid-row: 3; grid-column: 2; justify-self: start; min-height: 36px; padding: 7px 11px; }
+  .stay-campaign .campaign-inner { padding-block: 22px 16px; }
+  .stay-campaign .campaign-copy h1 { font-size: clamp(36px, 9vw, 61px); }
+  .stay-search-wrap { margin-top: 0; }
+  .stay-search { border-radius: 15px; }
+  .stay-search .destination-field { grid-column: 1 / -1; }
+  .stay-search .search-field:nth-child(2), .stay-search .search-field:nth-child(4) { border: 0; }
+  .hotel-results-layout { grid-template-columns: minmax(0, 1fr); }
+  .hotel-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; gap: 8px; }
+  .hotel-filters > :first-child, .hotel-filters > p { grid-column: 1 / -1; }
+  .results-toolbar { flex-wrap: wrap; }
+  .hotel-list .listing-card { grid-template-columns: minmax(110px, .68fr) minmax(0, 1fr); }
+  .hotel-list .listing-image { min-height: 115px; }
+}
+
+body {
+  --navora-gold-fill: linear-gradient(155deg, #fff0b7 1%, #f5c45e 49%, var(--brand-accent, #e5a33b) 100%);
+}
+
+.auth-wrap {
+  background: linear-gradient(90deg, #120818c9, #2c152d4d), url('/images/navora-dining.webp') right center/cover;
+}
+.auth-card {
+  border: 1px solid #d7ab70;
+  border-radius: 17px;
+  box-shadow: 0 14px 36px #13081766;
+}
+.auth-card h1 { color: #581849; font-family: var(--navora-serif); font-size: clamp(36px, 5vw, 54px); font-weight: 700; }
+.auth-card form > .button { border-radius: 22px; color: #fff6ea; background: linear-gradient(120deg, #8e1c58, #4e155b); }
+:root[data-theme="dark"] .auth-card h1 { color: #ffdc90; }
+
+.mobile-slogan { display: none; }
+@media (max-width: 760px) {
+  .home-market .desktop-slogan { display: none; }
+  .home-market .mobile-slogan { display: inline; }
+  .home-market .restaurant-campaign {
+    background-image: linear-gradient(90deg, #051e26ed, #082529b5 50%, #20143325),
+      linear-gradient(0deg, #082b28 3%, transparent 66%), url('/images/navora-stays.webp'), url('/images/shore.jpg');
+    background-position: center, center, 65% 50%, center;
+  }
+}
+
+.venue-site { min-height:100vh; background:var(--paper,#fffaf3); }
+.venue-site-header { color:white; background:linear-gradient(105deg,#1a101d,var(--venue-site-accent)); }
+.venue-site-bar { display:flex; align-items:center; justify-content:space-between; gap:1rem 1.75rem; flex-wrap:wrap; min-height:72px; padding-block:.8rem; }
+.venue-site-mark,.venue-site-bar nav { display:flex; align-items:center; gap:.75rem; }
+.venue-site-mark strong { font-family:var(--font-display,Georgia),serif; font-size:clamp(1.45rem,4vw,2rem); line-height:1.15; }
+.venue-site-mark span { color:#ffe9b7; border:1px solid #fff4; display:grid; place-items:center; width:2.65rem; height:2.65rem; border-radius:50%; flex:none; }
+.venue-site-bar nav { flex-wrap:wrap; gap:.5rem 1rem; font-size:.925rem; }
+.venue-site-bar nav a { color:inherit; padding:.4rem 0; }
+.venue-site-bar nav .venue-site-app-link { background:#fff3; border:1px solid #fff6; padding:.45rem .8rem; border-radius:10rem; }
+.venue-site-footer { color:white; background:#1a121c; padding:1.4rem 0; }
+.venue-site-footer span { color:#e6d8df; font-size:.875rem; }
+.venue-site-coming,.store-install { min-height:60vh; }
+.store-install .panel,.storefront-reservation { max-width:42rem; }
+.store-app-icon { border-radius:22%; }
+.venue-site .campaign-label { color:#ffe6b0; }
+@media(max-width:640px) {
+  .venue-site-bar { gap:.7rem; }
+  .venue-site-bar nav { width:100%; }
+}

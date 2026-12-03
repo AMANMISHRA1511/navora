@@ -1,0 +1,677 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String       @id @default(uuid()) @db.Uuid
+  email        String?      @unique
+  name         String
+  passwordHash String?
+  username     String?      @unique
+  mustChangePassword Boolean @default(false)
+  managedOwner Boolean      @default(false)
+  managedBranchId String?   @db.Uuid
+  managedBranch Branch?     @relation(fields: [managedBranchId], references: [id])
+  platformRole String?
+  createdAt    DateTime     @default(now())
+  sessions     AuthSession[]
+  memberships  Membership[]
+  orders       Order[]
+  bookings     Booking[]
+  tableGuests  TableGuest[]
+  tickets      SupportTicket[]
+  reviews      Review[]
+  rewards      Reward[]
+  consents     BillConsent[]
+  favorites    Favorite[]
+  diningReservations DiningReservation[]
+  eventInquiries EventInquiry[]
+  attendance StaffAttendance[]
+  captainProfiles DeliveryCaptain[]
+}
+
+model AuthSession {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  storefrontHost String?
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+
+model Business {
+  id          String @id @default(uuid()) @db.Uuid
+  name        String
+  createdAt   DateTime @default(now())
+  branches    Branch[]
+  memberships Membership[]
+}
+
+model Membership {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @db.Uuid
+  businessId String   @db.Uuid
+  branchId   String?  @db.Uuid
+  role       String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  branch     Branch?  @relation(fields: [branchId, businessId], references: [id, businessId])
+  @@index([userId, businessId])
+}
+
+model Branch {
+  id                 String @id @default(uuid()) @db.Uuid
+  businessId         String @db.Uuid
+  business           Business @relation(fields: [businessId], references: [id])
+  slug               String @unique
+  name               String
+  type               String
+  city               String
+  locality           String
+  address            String
+  category           String
+  description        String
+  image              String
+  published          Boolean @default(false)
+  featured           Boolean @default(false)
+  sortOrder          Int @default(0)
+  openForOrders      Boolean @default(true)
+  reservationsEnabled Boolean @default(false)
+  autoFeedbackTicket Boolean @default(true)
+  commissionBps      Int @default(0)
+  location           Unsupported("geography(Point,4326)")?
+  members            Membership[]
+  menuItems          MenuItem[]
+  rooms              Room[]
+  roomTypes          RoomType[]
+  tables             DiningTable[]
+  orders             Order[]
+  bookings           Booking[]
+  vouchers           Voucher[]
+  invoices           Invoice[]
+  tickets            SupportTicket[]
+  reviews            Review[]
+  favorites          Favorite[]
+  crmContacts        CrmContact[]
+  records            BusinessRecord[]
+  diningReservations DiningReservation[]
+  guestAccess        VenueGuestAccess?
+  venueSite          VenueSite?
+  serviceHours       RestaurantHours?
+  application        VenueApplication?
+  verificationFiles  VerificationDocument[]
+  managedStaff       User[]
+  attendance         StaffAttendance[]
+  captains           DeliveryCaptain[]
+  @@unique([id, businessId])
+  @@index([published, type, city])
+}
+
+model MenuItem {
+  id          String @id @default(uuid()) @db.Uuid
+  branchId    String @db.Uuid
+  branch      Branch @relation(fields: [branchId], references: [id])
+  name        String
+  category    String
+  description String
+  price       Int
+  prepMinutes Int @default(15)
+  taxBps      Int @default(500)
+  inclusive   Boolean @default(false)
+  stock       Int
+  reserved    Int @default(0)
+  active      Boolean @default(true)
+  items       OrderItem[]
+  movements   StockMovement[]
+  @@unique([id, branchId])
+  @@index([branchId, category])
+}
+
+model StockMovement {
+  id        String @id @default(uuid()) @db.Uuid
+  itemId    String @db.Uuid
+  menuItem  MenuItem @relation(fields: [itemId], references: [id])
+  reference String
+  kind      String
+  quantity  Int
+  createdAt DateTime @default(now())
+  @@index([itemId, createdAt])
+}
+
+model DiningTable {
+  id         String @id @default(uuid()) @db.Uuid
+  branchId   String @db.Uuid
+  branch     Branch @relation(fields: [branchId], references: [id])
+  label      String
+  seats      Int
+  qrCode     String @unique
+  waiterId   String? @db.Uuid
+  sessions   DiningSession[]
+  reservations DiningReservation[]
+  @@unique([branchId, label])
+  @@unique([id, branchId])
+}
+
+model DiningSession {
+  id        String @id @default(uuid()) @db.Uuid
+  tableId   String @db.Uuid
+  table     DiningTable @relation(fields: [tableId], references: [id])
+  openedAt  DateTime @default(now())
+  closedAt  DateTime?
+  guests    TableGuest[]
+  reservation DiningReservation?
+  @@unique([id, tableId])
+}
+
+model DiningReservation {
+  id          String @id @default(uuid()) @db.Uuid
+  reference   String @unique
+  userId      String @db.Uuid
+  user        User @relation(fields: [userId], references: [id])
+  branchId    String @db.Uuid
+  branch      Branch @relation(fields: [branchId], references: [id])
+  tableId     String @db.Uuid
+  table       DiningTable @relation(fields: [tableId, branchId], references: [id, branchId])
+  sessionId   String? @unique @db.Uuid
+  session     DiningSession? @relation(fields: [sessionId, tableId], references: [id, tableId])
+  startsAt    DateTime @db.Timestamptz(3)
+  endsAt      DateTime @db.Timestamptz(3)
+  partySize   Int
+  status      String @default("CONFIRMED")
+  createdAt   DateTime @default(now())
+  @@unique([sessionId, tableId])
+  @@index([branchId, startsAt])
+  @@index([userId, startsAt])
+}
+
+model TableGuest {
+  id        String @id @default(uuid()) @db.Uuid
+  diningId  String @db.Uuid
+  dining    DiningSession @relation(fields: [diningId], references: [id])
+  userId    String @db.Uuid
+  user      User @relation(fields: [userId], references: [id])
+  name      String
+  orders    Order[]
+  requests  WaiterRequest[]
+  @@unique([diningId, userId])
+}
+
+model WaiterRequest {
+  id         String @id @default(uuid()) @db.Uuid
+  guestId    String @db.Uuid
+  guest      TableGuest @relation(fields: [guestId], references: [id])
+  assignedId String? @db.Uuid
+  kind       String
+  status     String @default("NEW")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  @@index([assignedId, status])
+}
+
+model Order {
+  id           String @id @default(uuid()) @db.Uuid
+  reference    String @unique
+  branchId     String @db.Uuid
+  branch       Branch @relation(fields: [branchId], references: [id])
+  userId       String @db.Uuid
+  user         User @relation(fields: [userId], references: [id])
+  tableGuestId String? @db.Uuid
+  tableGuest   TableGuest? @relation(fields: [tableGuestId], references: [id])
+  parentId     String? @db.Uuid
+  parent       Order? @relation("Supplement", fields: [parentId], references: [id])
+  supplements  Order[] @relation("Supplement")
+  mode         String
+  address      String?
+  status       String
+  net          Int
+  tax          Int
+  discount     Int
+  total        Int
+  commissionBps Int @default(0)
+  prepMinutes   Int @default(15)
+  preparingAt   DateTime?
+  expiresAt    DateTime?
+  createdAt    DateTime @default(now())
+  items        OrderItem[]
+  kitchen      KitchenTicket?
+  voucher      VoucherRedemption?
+  invoice      Invoice?
+  payments     Payment[]
+  delivery     DeliveryJob?
+  @@unique([id, branchId])
+  @@index([branchId, status, createdAt])
+  @@index([userId, createdAt])
+  @@index([status, expiresAt])
+}
+
+model OrderItem {
+  id        String @id @default(uuid()) @db.Uuid
+  orderId   String @db.Uuid
+  itemId    String @db.Uuid
+  branchId  String @db.Uuid
+  order     Order @relation(fields: [orderId, branchId], references: [id, branchId])
+  menu      MenuItem @relation(fields: [itemId, branchId], references: [id, branchId])
+  name      String
+  quantity  Int
+  prepMinutes Int @default(15)
+  price     Int
+  discount  Int
+  net       Int
+  tax       Int
+  total     Int
+  notes     String?
+}
+
+model KitchenTicket {
+  id         String @id @default(uuid()) @db.Uuid
+  orderId    String @unique @db.Uuid
+  order      Order @relation(fields: [orderId], references: [id])
+  status     String
+  createdAt  DateTime @default(now())
+}
+
+model RoomType {
+  id          String @id @default(uuid()) @db.Uuid
+  branchId    String @db.Uuid
+  branch      Branch @relation(fields: [branchId], references: [id])
+  name        String
+  description String
+  image       String?
+  rate        Int
+  maxGuests   Int
+  airConditioned Boolean
+  rooms       Room[]
+  @@unique([branchId, name])
+  @@unique([id, branchId])
+}
+
+model Room {
+  id         String @id @default(uuid()) @db.Uuid
+  branchId   String @db.Uuid
+  branch     Branch @relation(fields: [branchId], references: [id])
+  typeId     String @db.Uuid
+  type       RoomType @relation(fields: [typeId, branchId], references: [id, branchId])
+  number     String
+  inService  Boolean @default(true)
+  bookings   Booking[]
+  @@unique([branchId, number])
+  @@unique([id, branchId])
+}
+
+model Booking {
+  id           String @id @default(uuid()) @db.Uuid
+  reference    String @unique
+  userId       String @db.Uuid
+  user         User @relation(fields: [userId], references: [id])
+  branchId     String @db.Uuid
+  branch       Branch @relation(fields: [branchId], references: [id])
+  roomId       String @db.Uuid
+  room         Room @relation(fields: [roomId, branchId], references: [id, branchId])
+  arrival      DateTime @db.Date
+  departure    DateTime @db.Date
+  guests       Int
+  contactEmail String
+  status       String
+  net          Int
+  tax          Int
+  total        Int
+  expiresAt    DateTime?
+  guestCode    String? @unique
+  createdAt    DateTime @default(now())
+  invoice      Invoice?
+  payments     Payment[]
+  serviceRequests HotelServiceRequest[]
+  @@index([branchId, status, arrival])
+  @@index([userId, createdAt])
+  @@index([status, expiresAt])
+}
+
+model HotelServiceRequest {
+  id         String @id @default(uuid()) @db.Uuid
+  bookingId  String @db.Uuid
+  booking    Booking @relation(fields: [bookingId], references: [id])
+  kind       String
+  status     String @default("NEW")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  @@index([bookingId, createdAt])
+}
+
+model Voucher {
+  id         String @id @default(uuid()) @db.Uuid
+  branchId   String @db.Uuid
+  branch     Branch @relation(fields: [branchId], references: [id])
+  code       String
+  amount     Int
+  remaining  Int
+  expiresAt  DateTime?
+  redemptions VoucherRedemption[]
+  @@unique([branchId, code])
+}
+
+model VoucherRedemption {
+  id        String @id @default(uuid()) @db.Uuid
+  voucherId String @db.Uuid
+  voucher   Voucher @relation(fields: [voucherId], references: [id])
+  orderId   String @unique @db.Uuid
+  order     Order @relation(fields: [orderId], references: [id])
+  amount    Int
+  released  Boolean @default(false)
+}
+
+model Invoice {
+  id          String @id @default(uuid()) @db.Uuid
+  reference   String @unique
+  branchId    String @db.Uuid
+  branch      Branch @relation(fields: [branchId], references: [id])
+  orderId     String? @unique @db.Uuid
+  order       Order? @relation(fields: [orderId], references: [id])
+  bookingId   String? @unique @db.Uuid
+  booking     Booking? @relation(fields: [bookingId], references: [id])
+  net         Int
+  tax         Int
+  discount    Int
+  total       Int
+  platformFee Int @default(0)
+  createdAt   DateTime @default(now())
+  @@index([branchId, createdAt])
+}
+
+model Payment {
+  id          String @id @default(uuid()) @db.Uuid
+  providerRef String @unique
+  gatewayPaymentId String? @unique
+  provider    String
+  status      String
+  amount      Int
+  orderId     String? @db.Uuid
+  order       Order? @relation(fields: [orderId], references: [id])
+  bookingId   String? @db.Uuid
+  booking     Booking? @relation(fields: [bookingId], references: [id])
+  createdAt   DateTime @default(now())
+  refunds Refund[]
+  @@index([orderId])
+  @@index([bookingId])
+}
+
+model Refund {
+  id String @id @default(uuid()) @db.Uuid
+  paymentId String @db.Uuid
+  payment Payment @relation(fields:[paymentId], references:[id])
+  reference String @unique
+  amount Int
+  reason String
+  createdAt DateTime @default(now())
+  @@index([paymentId, createdAt])
+}
+
+model BillConsent {
+  id          String @id @default(uuid()) @db.Uuid
+  userId      String @db.Uuid
+  user        User @relation(fields: [userId], references: [id])
+  orderId     String @unique @db.Uuid
+  revoked     Boolean @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model Reward {
+  id        String @id @default(uuid()) @db.Uuid
+  userId    String @db.Uuid
+  user      User @relation(fields: [userId], references: [id])
+  source    String @unique
+  points    Int
+  createdAt DateTime @default(now())
+}
+
+model CrmContact {
+  id            String @id @default(uuid()) @db.Uuid
+  branchId      String @db.Uuid
+  branch        Branch @relation(fields: [branchId], references: [id])
+  userId        String @db.Uuid
+  name          String
+  completed     Int @default(0)
+  totalSpent    Int @default(0)
+  updatedAt     DateTime @updatedAt
+  @@unique([branchId, userId])
+}
+
+model Review {
+  id         String @id @default(uuid()) @db.Uuid
+  branchId   String @db.Uuid
+  branch     Branch @relation(fields: [branchId], references: [id])
+  userId     String @db.Uuid
+  user       User @relation(fields: [userId], references: [id])
+  sourceId   String @unique @db.Uuid
+  rating     Int
+  body       String
+  published  Boolean @default(true)
+  createdAt  DateTime @default(now())
+  @@index([branchId, published])
+}
+
+model Favorite {
+  userId    String @db.Uuid
+  user      User @relation(fields: [userId], references: [id])
+  branchId  String @db.Uuid
+  branch    Branch @relation(fields: [branchId], references: [id])
+  createdAt DateTime @default(now())
+  @@id([userId, branchId])
+}
+
+model SupportTicket {
+  id          String @id @default(uuid()) @db.Uuid
+  reference   String @unique
+  branchId    String @db.Uuid
+  branch      Branch @relation(fields: [branchId], references: [id])
+  userId      String @db.Uuid
+  user        User @relation(fields: [userId], references: [id])
+  subject     String
+  body        String
+  status      String @default("OPEN")
+  dueAt       DateTime
+  createdAt   DateTime @default(now())
+  messages    TicketMessage[]
+  @@index([branchId, status, dueAt])
+}
+
+model TicketMessage {
+  id        String @id @default(uuid()) @db.Uuid
+  ticketId  String @db.Uuid
+  ticket    SupportTicket @relation(fields: [ticketId], references: [id])
+  authorId  String @db.Uuid
+  body      String
+  createdAt DateTime @default(now())
+}
+
+model OutboxEvent {
+  id          BigInt @id @default(autoincrement())
+  branchId    String @db.Uuid
+  userId      String? @db.Uuid
+  assigneeId  String? @db.Uuid
+  audience    String
+  kind        String
+  entityId    String
+  createdAt   DateTime @default(now())
+  @@index([branchId, id])
+  @@index([userId, id])
+}
+
+model Idempotency {
+  key       String @id
+  signature String
+  result    Json
+  createdAt DateTime @default(now())
+}
+
+model AuditEvent {
+  id        String @id @default(uuid()) @db.Uuid
+  branchId  String? @db.Uuid
+  userId    String? @db.Uuid
+  action    String
+  entityId  String?
+  detail    Json?
+  createdAt DateTime @default(now())
+  @@index([branchId, createdAt])
+}
+
+model BusinessRecord {
+  id          String @id @default(uuid()) @db.Uuid
+  branchId    String @db.Uuid
+  branch      Branch @relation(fields: [branchId], references: [id])
+  kind        String
+  title       String
+  notes       String
+  status      String
+  amount      Int?
+  dueAt       DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  eventInquiry EventInquiry?
+  @@index([branchId, kind, createdAt])
+}
+
+model EventInquiry {
+  id        String @id @default(uuid()) @db.Uuid
+  reference String @unique
+  leadId    String @unique @db.Uuid
+  lead      BusinessRecord @relation(fields: [leadId], references: [id])
+  userId    String @db.Uuid
+  user      User @relation(fields: [userId], references: [id])
+  kind      String
+  eventDate DateTime @db.Date
+  partySize Int
+  email     String
+  details   String
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
+}
+
+model Branding {
+  key    String @id
+  name   String
+  accent String
+}
+
+model WorkerHeartbeat {
+  key    String @id
+  seenAt DateTime @updatedAt
+}
+
+model VenueGuestAccess {
+  branchId String @id @db.Uuid
+  branch Branch @relation(fields: [branchId], references: [id])
+  code String @unique
+  wifiName String
+  wifiPassword String
+  wifiSecurity String
+  helpPhone String
+}
+
+model VenueApplication {
+  branchId String @id @db.Uuid
+  branch Branch @relation(fields: [branchId], references: [id])
+  legalName String
+  phone String
+  email String
+  website String?
+  amenities String[]
+  roomCount Int?
+  checkIn String?
+  checkOut String?
+  status String @default("DRAFT")
+  reviewNote String?
+  updatedAt DateTime @updatedAt
+  @@index([status, updatedAt])
+}
+
+model VerificationDocument {
+  id String @id @default(uuid()) @db.Uuid
+  branchId String @db.Uuid
+  branch Branch @relation(fields: [branchId], references: [id])
+  scope String
+  kind String
+  filename String
+  mime String
+  data Bytes
+  uploadedAt DateTime @default(now())
+  @@unique([branchId, scope, kind])
+}
+
+model StaffAttendance {
+  id String @id @default(uuid()) @db.Uuid
+  branchId String @db.Uuid
+  branch Branch @relation(fields: [branchId], references: [id])
+  userId String @db.Uuid
+  user User @relation(fields: [userId], references: [id])
+  clockIn DateTime @default(now()) @db.Timestamptz(3)
+  clockOut DateTime? @db.Timestamptz(3)
+  @@index([branchId, clockIn])
+  @@index([userId, clockIn])
+}
+
+model DeliveryCaptain {
+  id String @id @default(uuid()) @db.Uuid
+  branchId String @db.Uuid
+  branch Branch @relation(fields: [branchId], references: [id])
+  userId String @db.Uuid
+  user User @relation(fields: [userId], references: [id])
+  vehicle String
+  phone String
+  status String @default("PENDING")
+  jobs DeliveryJob[]
+  @@unique([branchId, userId])
+  @@unique([id, branchId])
+}
+
+model DeliveryJob {
+  orderId String @id @db.Uuid
+  branchId String @db.Uuid
+  order Order @relation(fields: [orderId, branchId], references: [id, branchId])
+  captainId String @db.Uuid
+  captain DeliveryCaptain @relation(fields: [captainId, branchId], references: [id, branchId])
+  fee Int
+  status String @default("ASSIGNED")
+  assignedAt DateTime @default(now())
+  deliveredAt DateTime?
+  @@unique([orderId, branchId])
+  @@index([captainId, status])
+}
+
+model WebhookState {
+  key String @id
+  cursor BigInt
+  attempts Int @default(0)
+  failures Int @default(0)
+  nextAt DateTime?
+  leaseUntil DateTime?
+  leaseToken String?
+  lastSuccess DateTime?
+}
+
+model RestaurantHours {
+  branchId String @id @db.Uuid
+  branch Branch @relation(fields: [branchId], references: [id])
+  weekly Json
+  enforceFifo Boolean @default(true)
+}
+
+
+model VenueSite {
+  branchId       String   @id @db.Uuid
+  branch         Branch   @relation(fields: [branchId], references: [id])
+  displayName    String?
+  accent         String   @default("#652855")
+  playStoreUrl   String?
+  indusStoreUrl  String?
+  requestedHost  String?
+  dnsToken       String?
+  activeHost     String?  @unique
+  verifiedAt     DateTime?
+}
