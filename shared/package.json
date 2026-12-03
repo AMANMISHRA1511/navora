@@ -1,0 +1,7 @@
+{
+  "name": "@aurevia/shared",
+  "private": true,
+  "dependencies": {
+    "zod": "^4.0.0"
+  }
+}

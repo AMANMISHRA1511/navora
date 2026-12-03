@@ -3,8 +3,11 @@
 **/.next
 **/.turbo
 **/*.tsbuildinfo
-.env
-**/.env.local
+**/.env
+**/.env.*
 .git
 test-results
 playwright-report
+**/.dart_tool
+**/build
+mobile

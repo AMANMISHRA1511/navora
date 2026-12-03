@@ -1,0 +1,28 @@
+{
+  "name": "@aurevia/api",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc && node dist/backend/api/src/main.js",
+    "start": "node dist/backend/api/src/main.js"
+  },
+  "dependencies": {
+    "@aurevia/backend": "workspace:*",
+    "@aurevia/shared": "workspace:*",
+    "@fastify/static": "^8.3.0",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-fastify": "^11.1.0",
+    "@nestjs/swagger": "^11.2.0",
+    "pdfkit": "^0.21.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.0",
+    "socket.io": "^4.8.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pdfkit": "^0.17.7",
+    "typescript": "^5.9.0"
+  }
+}

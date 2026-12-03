@@ -2,6 +2,19 @@
 
 Navora is a source-based hospitality marketplace and branch operations workspace. The application stores orders, inventory, bookings, table sessions, invoices, payments, and audit events in PostgreSQL. A Redis-backed worker releases expired holds and escalates overdue support cases.
 
+## Project layout
+
+| Directory | Code |
+| --- | --- |
+| `frontend/` | Next.js website, dashboards, and venue storefronts |
+| `backend/api/` | NestJS API for accounts, orders, bookings, payments, and business operations |
+| `backend/worker/` | Redis-backed jobs for expired holds, support cases, and webhooks |
+| `backend/database/` | Prisma schema, migrations, and development seed |
+| `mobile/` | Flutter Android companion |
+| `shared/` | API contracts, validation, and shared configuration |
+
+The frontend talks to the API through the same-origin `/backend` gateway and the Socket.IO proxy. The frontend runs without a database connection. Only backend services connect to PostgreSQL and Redis.
+
 ## Run locally
 
 Docker with Compose is required. Run the following commands from the project root.
@@ -33,7 +46,7 @@ Online checkout is enabled only when the Razorpay key ID, key secret, and webhoo
 | Listing verification | Register a restaurant or hotel, upload private verification documents, and submit to the platform admin for approval. |
 | Guest QR | Create a free QR for a venue or restaurant table. Guests can view the venue Wi-Fi details and download their own dining bills. |
 | Delivery | Review a captain's licence and vehicle registration, assign ready orders, follow delivery status, and record each captain's earnings. |
-| Android | Shared-account Flutter app for customer tracking, kitchens, front desks, dispatch, delivery captains, attendance, and order revenue. See [Android setup](apps/mobile/README.md). |
+| Android | Shared-account Flutter app for customer tracking, kitchens, front desks, dispatch, delivery captains, attendance, and order revenue. See [Android setup](mobile/README.md). |
 | Platform | Register a venue for review, publish listings, update the brand name and accent, and view restricted service health and audit history |
 
 The POS, kitchen, and staff entry points run within the Next.js deployment and use the same API and session as the business workspace. The application does not require separate browser storage for carts, bookings, or orders. Browser storage holds appearance and city preferences only. The in-memory cart is lost on a full page reload.
@@ -59,6 +72,15 @@ pnpm migrate
 AUREVIA_ALLOW_SEED=true pnpm seed
 pnpm dev
 ```
+
+Build or run either service from the repository root:
+
+| Service | Build | Start |
+| --- | --- | --- |
+| Frontend | `pnpm build:frontend` | `pnpm --filter @aurevia/web start` |
+| Backend | `pnpm build:backend` | `pnpm --filter @aurevia/api start` and `pnpm --filter @aurevia/worker start` |
+
+For a separate frontend deployment, set `API_INTERNAL_URL` to the API origin at build and runtime. The build uses it for the Socket.IO rewrite. Compose builds separate `frontend` and `backend` images from the root Dockerfile.
 
 Run integration and load checks only against a disposable PostgreSQL database. The tests insert fixtures and inspect persisted state. Start the API with the test gateway configuration from the workflow when exercising signed webhook fixtures. Run these commands with the API and worker running.
 

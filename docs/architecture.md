@@ -3,6 +3,7 @@
 ```mermaid
 flowchart LR
     Browser --> Web["Next.js App Router"]
+    Android["Flutter app"] --> Web
     Web --> API["NestJS / Fastify"]
     Browser -- "Socket.IO via Next.js" --> API
     API --> DB[("PostgreSQL / PostGIS")]
@@ -11,7 +12,7 @@ flowchart LR
     Redis[("Redis job scheduler")] --- Worker
 ```
 
-`apps/web` serves public listings with server rendering and authenticated client workspaces with TanStack Query. The Next.js proxy forwards the session cookie and idempotency headers to the API. The API verifies authorization and incoming mutation origins. `apps/api` separates customer, branch operations, platform, and real-time endpoints. `apps/worker` runs BullMQ jobs and publishes committed state through the same database.
+`frontend/` serves public listings with server rendering and authenticated client workspaces with TanStack Query. The Next.js proxy forwards the session cookie and idempotency headers to the API. The API verifies authorization and incoming mutation origins. `backend/api/` separates customer, branch operations, platform, and real-time endpoints. `backend/worker/` runs BullMQ jobs and publishes committed state through the same database. The database schema and migrations live in `backend/database/`. The frontend and backend share API contracts in `shared/` and build into separate container images.
 
 The UI shares forest, ivory, and copper design tokens, Instrument Serif display typography, and DM Sans body typography. The marketplace emphasizes discovery and imagery. The operational views use direct queues, inventory tables, and labeled state transitions. Native form controls and Radix dialogs support keyboard access.
 

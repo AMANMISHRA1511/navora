@@ -1,6 +1,0 @@
-{
-  "name": "@aurevia/worker",
-  "private": true,
-  "scripts": {"build":"tsc","dev":"tsx src/main.ts","start":"node dist/apps/worker/src/main.js"},
-  "dependencies":{"bullmq":"^5.60.0"}
-}

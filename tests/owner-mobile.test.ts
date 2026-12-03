@@ -2,10 +2,10 @@ import assert from 'node:assert/strict'
 import { createHmac, randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
 import test,{after} from 'node:test'
-import { db } from '../packages/database/client'
-import { appPorts } from '../packages/testing'
-import { openForReservation, openAt } from '../apps/api/src/service-windows'
-import { deliverOrderWebhook } from '../apps/worker/src/order-webhook'
+import { db } from '../backend/database/client'
+import { appPorts } from './support/ports'
+import { openForReservation, openAt } from '../backend/api/src/service-windows'
+import { deliverOrderWebhook } from '../backend/worker/src/order-webhook'
 
 const {api}=appPorts()
 const unique=randomUUID().slice(0,12)

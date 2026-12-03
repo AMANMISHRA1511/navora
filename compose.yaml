@@ -1,7 +1,9 @@
 name: aurevia
-x-app: &app
-  image: aurevia-hospitality:local
-  build: .
+x-backend: &backend
+  image: navora-backend:local
+  build:
+    context: .
+    target: backend
   init: true
 services:
   db:
@@ -28,14 +30,14 @@ services:
       retries: 15
     volumes: [redisdata:/data]
   migrate:
-    <<: *app
+    <<: *backend
     depends_on:
       db: {condition: service_healthy}
     command: [pnpm, migrate]
     environment:
       DATABASE_URL: &database-url "postgresql://aurevia:${POSTGRES_PASSWORD:-aurevia_local_only}@db:5432/aurevia"
   seed:
-    <<: *app
+    <<: *backend
     profiles: [dev]
     depends_on:
       migrate: {condition: service_completed_successfully}
@@ -45,7 +47,7 @@ services:
       AUREVIA_ALLOW_SEED: "true"
       DEV_PASSWORD: ${DEV_PASSWORD:-AureviaLocal!2026}
   api:
-    <<: *app
+    <<: *backend
     command: [pnpm, --filter, "@aurevia/api", start]
     depends_on:
       migrate: {condition: service_completed_successfully}
@@ -69,7 +71,7 @@ services:
       retries: 14
     restart: unless-stopped
   worker:
-    <<: *app
+    <<: *backend
     command: [pnpm, --filter, "@aurevia/worker", start]
     depends_on:
       migrate: {condition: service_completed_successfully}
@@ -82,7 +84,11 @@ services:
       NAVORA_ORDER_WEBHOOK_SECRET: "${NAVORA_ORDER_WEBHOOK_SECRET:-}"
     restart: unless-stopped
   web:
-    <<: *app
+    image: navora-frontend:local
+    build:
+      context: .
+      target: frontend
+    init: true
     command: [pnpm, --filter, "@aurevia/web", start]
     depends_on:
       api: {condition: service_healthy}

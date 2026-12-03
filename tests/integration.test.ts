@@ -2,10 +2,9 @@ import assert from 'node:assert/strict'
 import { createHmac, randomUUID } from 'node:crypto'
 import test,{after} from 'node:test'
 import { io } from 'socket.io-client'
-import { db } from '../packages/database/client'
-import { Prisma } from '@prisma/client'
-import { digest, token } from '../packages/auth'
-import { appPorts } from '../packages/testing'
+import { db, Prisma } from '../backend/database/client'
+import { digest, token } from '../backend/auth'
+import { appPorts } from './support/ports'
 
 const {api}=appPorts()
 const today=(offset=0)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'})

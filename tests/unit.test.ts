@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { checkout, dates, roomRequest, taxLine } from '../packages/validation'
+import { checkout, dates, roomRequest, taxLine } from '../shared/validation'
 
 test('GST-inclusive and GST-exclusive prices reconcile in integer paise',()=>{
   assert.deepEqual(taxLine(10000,3,500,false),{net:30000,tax:1500,total:31500})

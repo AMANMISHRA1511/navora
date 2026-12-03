@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { performance } from 'node:perf_hooks'
-import { db } from '../packages/database/client'
-import { digest,token } from '../packages/auth'
-import { appPorts } from '../packages/testing'
+import { db } from '../backend/database/client'
+import { digest,token } from '../backend/auth'
+import { appPorts } from './support/ports'
 
 async function main() {
   assert.equal(process.env.AUREVIA_TEST_DATABASE,'true','Use a designated test database.')

@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { mkdir, readFile } from 'node:fs/promises'
 import { chromium,expect as playwrightExpect,type Page } from '@playwright/test'
 import { io } from 'socket.io-client'
-import { today } from '../apps/web/lib/api'
-import { appPorts } from '../packages/testing'
+import { today } from '../frontend/lib/api'
+import { appPorts } from './support/ports'
 
 const {web}=appPorts()
 const expect=playwrightExpect.configure({timeout:15000})

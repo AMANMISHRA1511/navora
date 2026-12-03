@@ -1,6 +1,9 @@
 packages:
-  - apps/*
-  - packages/*
+  - frontend
+  - backend
+  - backend/api
+  - backend/worker
+  - shared
 allowBuilds:
   '@prisma/client': true
   '@prisma/engines': true

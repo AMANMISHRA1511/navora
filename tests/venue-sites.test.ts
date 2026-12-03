@@ -4,9 +4,9 @@ import {request as httpRequest} from 'node:http'
 import {request as httpsRequest} from 'node:https'
 import { createSocket } from 'node:dgram'
 import test,{after} from 'node:test'
-import { domainName } from '../packages/config/domains'
-import { appPorts } from '../packages/testing'
-import { db } from '../packages/database/client'
+import { domainName } from '../shared/config/domains'
+import { appPorts } from './support/ports'
+import { db } from '../backend/database/client'
 
 const {api,web}=appPorts()
 const password=process.env.DEV_PASSWORD??'AureviaLocal!2026'
